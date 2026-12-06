@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dst0qwq03wqsd"]
+
+[ext_resource type="Texture2D" uid="uid://dtvagysl5ny48" path="res://Assets/Sprites/Enemies/TimeGod_Enemy/GodOfTime_sheet.png" id="1_qm7au"]
+[ext_resource type="Script" uid="uid://4dwgpodckrps" path="res://Scenes/Enemies/god_of_time.gd" id="1_yo6y2"]
+[ext_resource type="PackedScene" uid="uid://d0oghogw1a4i" path="res://Scenes/Enemies/sand_projectile.tscn" id="2_ei2a7"]
+[ext_resource type="PackedScene" uid="uid://dbhb8vrku06m0" path="res://Scenes/Enemies/temporal_judgment.tscn" id="3_6meqc"]
+[ext_resource type="FontFile" uid="uid://25crnm8xpssq" path="res://Assets/Fonts/Almendra-Bold.ttf" id="3_372mc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xtkou"]
+radius = 14.0
+height = 44.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bywy"]
+bg_color = Color(0.08627451, 0.050980393, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.827451, 0.30588236, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xtkou"]
+bg_color = Color(0.47058824, 0.23529412, 0.52156866, 1)
+border_color = Color(1, 0.827451, 0.30588236, 1)
+
+[node name="GodOfTime" type="CharacterBody2D" unique_id=1182427309]
+motion_mode = 1
+script = ExtResource("1_yo6y2")
+sand_projectile_scene = ExtResource("2_ei2a7")
+temporal_judgment_scene = ExtResource("3_6meqc")
+max_health = 100
+time_per_health = 0.0
+time_reward_multiplier = 0.0
+encounter_cost = 9999
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=614213506]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_qm7au")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=719777136]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_xtkou")
+
+[node name="BossHUD" type="CanvasLayer" parent="." unique_id=47910366]
+layer = 5
+
+[node name="BossHealthContainer" type="VBoxContainer" parent="BossHUD" unique_id=233397052]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 50.0
+offset_top = 20.0
+offset_right = -50.0
+offset_bottom = 74.0
+grow_horizontal = 2
+
+[node name="BossName" type="Label" parent="BossHUD/BossHealthContainer" unique_id=1684638086]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827451, 0.30588236, 1)
+theme_override_colors/font_outline_color = Color(0.08627451, 0.050980393, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("3_372mc")
+theme_override_font_sizes/font_size = 24
+text = "God of Time"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="BossHUD/BossHealthContainer" unique_id=543810317]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_7bywy")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xtkou")
+value = 100.0
+show_percentage = false

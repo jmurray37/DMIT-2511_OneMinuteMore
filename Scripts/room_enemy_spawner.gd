@@ -2,21 +2,30 @@
 extends Node2D
 
 signal encounter_cleared
+signal boss_encounter_cleared
 
 @export var encounter_budget: int = 5
 
 @export var enemy_scenes: Array[PackedScene] = []
 
+@export_category("Boss Encounter")
+@export var boss_scene: PackedScene
+@export var boss_room: int = 10
+@export var boss_spawn_position: Vector2 = Vector2(128, 128)
+
+@export_category("Room Boundaries")
 @export var room_left: float = 32.0
 @export var room_top: float = 32.0
 @export var room_right: float = 224.0
 @export var room_bottom: float = 224.0
 
+@export_category("Spawn Settings")
 @export var wall_margin: float = 8.0
 @export var minimum_player_distance: float = 48.0
 @export var minimum_enemy_distance: float = 24.0
 @export var max_spawn_attempts: int = 100
 
+@export_category("Portal Settings")
 @export var portal_spawn_position: Vector2 = Vector2(128, 25)
 @export var portal_spacing: float = 64.0
 
@@ -31,6 +40,7 @@ var spawned_enemies: Array[Enemy] = []
 
 var encounter_started: bool = false
 var room_cleared: bool = false
+var is_boss_encounter: bool = false
 
 
 func _ready() -> void:
@@ -64,6 +74,11 @@ func _process(_delta: float) -> void:
 
 	room_cleared = true
 
+	if is_boss_encounter:
+		print("BOSS ENCOUNTER CLEARED!")
+		boss_encounter_cleared.emit()
+		return
+
 	print("ENCOUNTER CLEARED!")
 
 	encounter_cleared.emit()
@@ -72,6 +87,10 @@ func _process(_delta: float) -> void:
 func spawn_portals() -> void:
 	var combat_room: int = get_current_combat_room()
 	var room_type: String = get_current_room_type()
+
+	# No portals after the final boss.
+	if combat_room == boss_room:
+		return
 
 	# After Room 4, force a red portal.
 	if combat_room == 4:
@@ -84,7 +103,7 @@ func spawn_portals() -> void:
 		return
 
 	# After Room 9, force the boss portal.
-	if combat_room == 9:
+	if combat_room == boss_room - 1:
 		spawn_portal_of_type(
 			"boss",
 			portal_spawn_position
@@ -262,15 +281,21 @@ func clear_existing_portals() -> void:
 func spawn_encounter() -> void:
 	clear_existing_portals()
 
-	if enemy_scenes.is_empty():
-		print("ERROR: EnemySpawner has no enemy scenes assigned")
-		return
-
 	used_spawn_positions.clear()
 	spawned_enemies.clear()
 
 	encounter_started = false
 	room_cleared = false
+	is_boss_encounter = false
+
+	# Room 10 bypasses random enemy generation.
+	if get_current_combat_room() == boss_room:
+		spawn_boss_encounter()
+		return
+
+	if enemy_scenes.is_empty():
+		print("ERROR: EnemySpawner has no enemy scenes assigned")
+		return
 
 	var remaining_budget: int = encounter_budget
 
@@ -280,6 +305,14 @@ func spawn_encounter() -> void:
 		for enemy_scene: PackedScene in enemy_scenes:
 			if enemy_scene == null:
 				continue
+
+			# Never include the boss in random encounters.
+			if boss_scene != null:
+				if enemy_scene == boss_scene:
+					continue
+
+				if enemy_scene.resource_path == boss_scene.resource_path:
+					continue
 
 			var cost: int = get_enemy_cost(enemy_scene)
 
@@ -331,6 +364,29 @@ func spawn_encounter() -> void:
 			spawned_enemies.size(),
 			" enemies"
 		)
+
+
+func spawn_boss_encounter() -> void:
+	is_boss_encounter = true
+
+	if boss_scene == null:
+		push_error("ERROR: Boss scene has not been assigned.")
+		return
+
+	spawn_enemy(
+		boss_scene,
+		boss_spawn_position
+	)
+
+	if spawned_enemies.size() != 1:
+		push_error("ERROR: Boss encounter failed to spawn.")
+		return
+
+	used_spawn_positions.append(boss_spawn_position)
+
+	encounter_started = true
+
+	print("ROOM 10: GOD OF TIME ENCOUNTER STARTED!")
 
 
 func find_valid_spawn_position() -> Vector2:

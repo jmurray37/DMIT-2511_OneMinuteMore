@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d0oghogw1a4i"]
+
+[ext_resource type="Script" uid="uid://cac5kkjwkr3u1" path="res://Scripts/Enemy_Scripts/enemy_projectile.gd" id="1_xtnqf"]
+[ext_resource type="Texture2D" uid="uid://ihvpjbsxbayh" path="res://Assets/Sprites/Enemies/TimeGod_Enemy/Sand_Projectile_sheet.png" id="2_8ijbt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xtkou"]
+radius = 3.0
+
+[node name="SandProjectile" type="Area2D" unique_id=1671388466]
+script = ExtResource("1_xtnqf")
+speed = 90.0
+time_penalty = 12.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1223962324]
+texture = ExtResource("2_8ijbt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293776315]
+shape = SubResource("CircleShape2D_xtkou")

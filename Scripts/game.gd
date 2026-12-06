@@ -25,6 +25,9 @@ var room_five_reward_claimed: bool = false
 @export var peaceful_recovery_duration: float = 1.5
 @export var hourglass_reset_duration: float = 1.5
 
+@export_category("Music")
+@export var boss_music: AudioStream
+
 const MAX_TIME: float = 60.0
 const PEACEFUL_MIN_TIME: float = 30.0
 const HOURGLASS_FRAMES: int = 13
@@ -44,6 +47,8 @@ const TIME_ORB_SCENE: PackedScene = preload(
 
 @onready var death_fade: ColorRect = $DeathOverlay/ColorRect
 @onready var death_message: Label = $DeathOverlay/DeathMessage
+
+@onready var background_music: AudioStreamPlayer2D = $BackgroundMusic
 
 
 func _ready() -> void:
@@ -511,10 +516,23 @@ func start_peaceful_room() -> void:
 func start_boss_room() -> void:
 	print("ENTERING ROOM 10: GOD OF TIME!")
 
-	enemy_spawner.set("encounter_started", false)
-	enemy_spawner.set("room_cleared", true)
+	if not enemy_spawner.has_method("spawn_encounter"):
+		push_error("EnemySpawner is missing spawn_encounter()")
+		return
 
-	print("BOSS ENCOUNTER NOT IMPLEMENTED YET.")
+	# Switch from dungeon music to boss music.
+	if boss_music != null:
+		background_music.stop()
+		background_music.stream = boss_music
+		background_music.play()
+
+		print("BOSS MUSIC STARTED!")
+	else:
+		push_warning("Boss music has not been assigned.")
+
+	# EnemySpawner detects Room 10 and spawns
+	# only the God of Time.
+	enemy_spawner.call("spawn_encounter")
 
 
 func die() -> void:

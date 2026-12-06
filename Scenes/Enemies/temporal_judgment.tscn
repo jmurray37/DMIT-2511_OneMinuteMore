@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dbhb8vrku06m0"]
+
+[ext_resource type="Script" uid="uid://dv6r8ifouey3r" path="res://temporal_judgment.gd" id="1_kbtj0"]
+[ext_resource type="Texture2D" uid="uid://siagcn5mb762" path="res://Assets/Sprites/Enemies/TimeGod_Enemy/Temporal_Judgement_sheet.png" id="2_bhsau"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtkou"]
+
+[node name="TemporalJudgment" type="Node2D" unique_id=2016665415]
+script = ExtResource("1_kbtj0")
+
+[node name="ChargeLine" type="Line2D" parent="." unique_id=901744883]
+z_index = 2
+points = PackedVector2Array(194, 180)
+width = 2.0
+default_color = Color(1, 0.827451, 0.30588236, 1)
+
+[node name="Beam" type="Line2D" parent="." unique_id=1406432728]
+z_index = 3
+texture_filter = 1
+texture_repeat = 2
+width = 24.0
+texture = ExtResource("2_bhsau")
+texture_mode = 1
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2001829382]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1190000255]
+shape = SubResource("RectangleShape2D_xtkou")

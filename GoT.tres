@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="GatorSpriteDocument" format=4 uid="uid://mcti7v7bfre0"]
+
+[ext_resource type="Script" uid="uid://djgd24ekkf1o1" path="res://addons/gator_sprite_studio/core/gator_sprite_animation.gd" id="1_ayeue"]
+[ext_resource type="Script" uid="uid://cn7je47j0pcrs" path="res://addons/gator_sprite_studio/core/gator_sprite_layer_group.gd" id="2_0h1qn"]
+[ext_resource type="Script" uid="uid://bpuenpvwopjef" path="res://addons/gator_sprite_studio/core/gator_sprite_layer.gd" id="3_7m1ue"]
+[ext_resource type="Script" uid="uid://bbr7tsdgm1gaq" path="res://addons/gator_sprite_studio/core/gator_sprite_cel.gd" id="4_do5us"]
+[ext_resource type="Script" uid="uid://cq0hoxtvckg6t" path="res://addons/gator_sprite_studio/core/gator_sprite_document.gd" id="5_w2v1i"]
+[ext_resource type="Script" uid="uid://b4e4hykk7rat6" path="res://addons/gator_sprite_studio/core/gator_sprite_slice.gd" id="6_k5oko"]
+[ext_resource type="Script" uid="uid://cjk4fgj620poh" path="res://addons/gator_sprite_studio/core/gator_sprite_tag.gd" id="7_d4cvw"]
+[ext_resource type="Script" uid="uid://bg2u06mdlkfu" path="res://addons/gator_sprite_studio/core/gator_sprite_tilemap.gd" id="8_t3e3k"]
+[ext_resource type="Script" uid="uid://5ku1h2mgktkk" path="res://addons/gator_sprite_studio/core/gator_sprite_tileset.gd" id="9_fmc44"]
+
+[sub_resource type="Resource" id="Resource_ayeue"]
+script = ExtResource("1_ayeue")
+
+[sub_resource type="Resource" id="Resource_0h1qn"]
+script = ExtResource("4_do5us")
+png_bytes = PackedByteArray("iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAa5JREFUWIXtVrFqAkEQfRfSmlJT2ko4rUQIpEt9kDqBgKDgJ/gFfoKgYJNYB/wFQZBUyWGutfQs4wdsirBmHXd3Zg+LQPKq3dmZee9mZ3cP+OuIQgNUmihvwngWnFNMTMmltpOQS0VxMRRsuVSaKFrWcqlqTb7drQ/8bLFBAmgCTZynI6t/Je4eCeFEsAKA78Yql6rKRWwTst2tIzPe5XvOJbOR6y+l0D55OkIl7qoonkVcL5xx5DSBi9y2JukBrwAX8kUd+aLunIdAvAWmrXL9Dt/cjGXzcw4aZh9wPaCbUJJXtAXlUlW1G50jIhs5ALQbHeddQcGqpOSD56bXv//wuh9P3sZsJbyLlHy1yXB1WfMKoD6cCLYJbRgMl1Z7v9cKzlXoGGqifq91MC6CQhXQhLoSRclFAsymS26zH/twuSc2xzRmEo+9+YNPwWqTYfbyafVN7i6CGlAkgIrwnQRzTUIOFGzCUyJoC0LvAUkVfncFQr9eI6QKrADpb5gL3MvovQe2u3WUzacKAGo39wCAbD6FOdegdj2XPstefDw9KtfYt3ZSYk6IJOYfNnwBn6Ei9vreWQUAAAAASUVORK5CYII=")
+
+[sub_resource type="Resource" id="Resource_7m1ue"]
+script = ExtResource("3_7m1ue")
+layer_title = "Image"
+cels = Array[ExtResource("4_do5us")]([SubResource("Resource_0h1qn")])
+
+[sub_resource type="Resource" id="Resource_do5us"]
+script = ExtResource("6_k5oko")
+
+[sub_resource type="Resource" id="Resource_w2v1i"]
+script = ExtResource("8_t3e3k")
+cells = PackedInt32Array(-1)
+
+[sub_resource type="Resource" id="Resource_k5oko"]
+script = ExtResource("9_fmc44")
+source_png = PackedByteArray()
+
+[resource]
+script = ExtResource("5_w2v1i")
+document_title = "GoT"
+palette = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 0.25, 0.72, 0.32, 1, 0.12, 0.22, 0.16, 1)
+layers = Array[ExtResource("3_7m1ue")]([SubResource("Resource_7m1ue")])
+tileset = SubResource("Resource_k5oko")
+tilemap = SubResource("Resource_w2v1i")
+animations = Array[ExtResource("1_ayeue")]([SubResource("Resource_ayeue")])
+slices = Array[ExtResource("6_k5oko")]([SubResource("Resource_do5us")])

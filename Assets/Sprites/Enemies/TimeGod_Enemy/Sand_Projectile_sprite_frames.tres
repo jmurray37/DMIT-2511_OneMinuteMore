@@ -1,0 +1,24 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://gufmnvn1cthn"]
+
+[sub_resource type="Image" id="Image_r0t7s"]
+data = {
+"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 214, 163, 95, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 214, 163, 95, 255, 255, 211, 78, 255, 214, 163, 95, 255, 0, 0, 0, 0, 214, 163, 95, 255, 255, 211, 78, 255, 255, 224, 186, 255, 255, 211, 78, 255, 214, 163, 95, 255, 0, 0, 0, 0, 214, 163, 95, 255, 255, 211, 78, 255, 214, 163, 95, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 214, 163, 95, 255, 0, 0, 0, 0, 0, 0, 0, 0),
+"format": "RGBA8",
+"height": 5,
+"mipmaps": false,
+"width": 5
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_cfvdp"]
+image = SubResource("Image_r0t7s")
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ImageTexture_cfvdp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
