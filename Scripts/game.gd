@@ -1,8 +1,8 @@
-
 extends Node2D
 
 var time_left: float = 60.0
 var is_dead: bool = false
+var is_victorious: bool = false
 
 var combat_room: int = 1
 var current_room_type: String = "normal"
@@ -32,6 +32,9 @@ const MAX_TIME: float = 60.0
 const PEACEFUL_MIN_TIME: float = 30.0
 const HOURGLASS_FRAMES: int = 13
 const HOURGLASS_COOLDOWN_ROOMS: int = 5
+
+const MAIN_MENU_PATH: String = "res://Scenes/Ui/Main_Menu.tscn"
+const END_MESSAGE_DURATION: float = 3.0
 
 const TIME_ORB_SCENE: PackedScene = preload(
 	"res://Scenes/Ui/TimeOrb.tscn"
@@ -65,6 +68,12 @@ func _ready() -> void:
 			Callable(self, "_on_encounter_cleared")
 		)
 
+	if enemy_spawner.has_signal("boss_encounter_cleared"):
+		enemy_spawner.connect(
+			"boss_encounter_cleared",
+			Callable(self, "_on_boss_encounter_cleared")
+		)
+
 	death_fade.color = Color(0.0, 0.0, 0.0, 0.0)
 
 	death_message.visible = false
@@ -76,7 +85,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if is_dead:
+	if is_dead or is_victorious:
 		return
 
 	# Do not drain time while resting or flipping.
@@ -115,7 +124,7 @@ func update_hourglass() -> void:
 
 
 func add_time(amount: float) -> void:
-	if is_dead:
+	if is_dead or is_victorious:
 		return
 
 	# Ordinary healing cannot exceed 60 seconds.
@@ -132,7 +141,7 @@ func add_time(amount: float) -> void:
 
 
 func drain_time(amount: float) -> void:
-	if is_dead:
+	if is_dead or is_victorious:
 		return
 
 	# Invulnerability during Hourglass Reset.
@@ -155,7 +164,7 @@ func drain_time(amount: float) -> void:
 
 
 func spawn_time_orb(enemy_position: Vector2) -> void:
-	if is_dead:
+	if is_dead or is_victorious:
 		return
 
 	var orb: Node2D = TIME_ORB_SCENE.instantiate() as Node2D
@@ -184,7 +193,7 @@ func spawn_time_orb(enemy_position: Vector2) -> void:
 
 
 func try_start_hourglass_reset() -> bool:
-	if is_dead or is_transitioning:
+	if is_dead or is_victorious or is_transitioning:
 		return false
 
 	if not hourglass_reset_unlocked:
@@ -264,7 +273,7 @@ func animate_hourglass_reset() -> void:
 
 
 func _on_encounter_cleared() -> void:
-	if is_dead:
+	if is_dead or is_victorious:
 		return
 
 	# Room 5 grants its reward exactly once per run.
@@ -299,7 +308,7 @@ func _on_encounter_cleared() -> void:
 
 
 func advance_room() -> void:
-	if is_dead or is_transitioning:
+	if is_dead or is_victorious or is_transitioning:
 		return
 
 	# Do not transition during a committed reset.
@@ -387,7 +396,7 @@ func advance_room() -> void:
 
 	await get_tree().process_frame
 
-	if is_dead:
+	if is_dead or is_victorious:
 		return
 
 	match current_room_type:
@@ -536,7 +545,7 @@ func start_boss_room() -> void:
 
 
 func die() -> void:
-	if is_dead:
+	if is_dead or is_victorious:
 		return
 
 	time_left = 0.0
@@ -584,3 +593,88 @@ func die() -> void:
 	await message_tween.finished
 
 	print("DEATH MESSAGE DISPLAYED")
+
+	# Keep the death message visible for three seconds.
+	# This timer continues running while the game is paused.
+	await get_tree().create_timer(
+		END_MESSAGE_DURATION,
+		true
+	).timeout
+
+	return_to_main_menu()
+
+
+func _on_boss_encounter_cleared() -> void:
+	if is_dead or is_victorious:
+		return
+
+	is_victorious = true
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(false)
+	player.set_process_unhandled_input(false)
+	player.animated_sprite.pause()
+	get_tree().paused = true
+
+	print("VICTORY: GOD OF TIME DEFEATED!")
+
+	death_message.text = "The God of Time Has Fallen"
+	death_message.visible = false
+	death_message.modulate.a = 0.0
+
+	var fade_tween: Tween = create_tween()
+	fade_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+
+	fade_tween.tween_property(
+		death_fade,
+		"color",
+		Color.BLACK,
+		1.5
+	)
+
+	await fade_tween.finished
+
+	death_message.visible = true
+
+	var message_tween: Tween = create_tween()
+	message_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+
+	message_tween.tween_property(
+		death_message,
+		"modulate:a",
+		1.0,
+		1.5
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	await message_tween.finished
+
+	print("VICTORY MESSAGE DISPLAYED")
+
+	# Keep the victory message visible for three seconds.
+	# This timer continues running while the game is paused.
+	await get_tree().create_timer(
+		END_MESSAGE_DURATION,
+		true
+	).timeout
+
+	return_to_main_menu()
+
+
+func return_to_main_menu() -> void:
+	print("RETURNING TO MAIN MENU")
+
+	var tree: SceneTree = get_tree()
+
+	# The main menu must not inherit the paused game state.
+	tree.paused = false
+
+	var result: Error = tree.change_scene_to_file(
+		MAIN_MENU_PATH
+	)
+
+	if result != OK:
+		push_error(
+			"Failed to load main menu. Error: "
+			+ str(result)
+		)
+
+		tree.paused = true

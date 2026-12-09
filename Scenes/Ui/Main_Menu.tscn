@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://biy2qnrhjxr5f" path="res://Assets/Sprites/UI/Button_Play.webp" id="2_rtkb1"]
 [ext_resource type="Texture2D" uid="uid://00nidqym65ux" path="res://Assets/Sprites/UI/Button_Settings.webp" id="3_wl4u0"]
 [ext_resource type="Texture2D" uid="uid://in3ctvv0c1wr" path="res://Assets/Sprites/UI/Button_Quit.webp" id="4_xbk0k"]
+[ext_resource type="Script" uid="uid://ukbx2m5358j1" path="res://Scripts/ResolutionSwitcher.gd" id="7_7hwvw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r172s"]
 texture = ExtResource("2_rtkb1")
@@ -122,3 +123,7 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_0isq0")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_k24bo")
 theme_override_styles/hover = SubResource("StyleBoxTexture_lst6o")
+
+[node name="ResolutionSwitcher" type="Node" parent="." unique_id=1641793162]
+script = ExtResource("7_7hwvw")
+target_resolution = Vector2i(1078, 608)

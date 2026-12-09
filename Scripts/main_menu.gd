@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_play_pressed():
-	get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Rooms/Overworld.tscn")
 
 func _on_settings_pressed():
 	print("Settings Pressed");
