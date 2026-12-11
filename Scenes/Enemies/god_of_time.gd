@@ -91,7 +91,6 @@ func attack_loop() -> void:
 				attack_cooldown, false
 			).timeout
 
-
 func sands_of_time() -> void:
 	if sand_projectile_scene == null:
 		push_warning("Sand projectile scene not assigned")
@@ -192,8 +191,7 @@ func take_damage(amount: int) -> void:
 			"Interruption progress: ",
 			interruption_damage,
 			"/",
-			interruption_threshold
-		)
+			interruption_threshold)
 
 		if interruption_damage >= interruption_threshold:
 			interrupt_beam()
@@ -214,6 +212,7 @@ func take_ranged_damage(amount: int) -> void:
 		return
 
 	if is_beam_charging():
+		amount = 0
 		print("LIGHTNING BLOCKED")
 		return
 

@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://2yaymoj7hj7x"]
+
+[ext_resource type="Script" uid="uid://ifluqkd80m3b" path="res://Scenes/Ui/pause_menu.gd" id="1_4dx0u"]
+[ext_resource type="FontFile" uid="uid://25crnm8xpssq" path="res://Assets/Fonts/Almendra-Bold.ttf" id="1_johmh"]
+[ext_resource type="PackedScene" uid="uid://c10pr06h37c0m" path="res://Scenes/Ui/settings_menu.tscn" id="2_3aie0"]
+[ext_resource type="Texture2D" uid="uid://biy2qnrhjxr5f" path="res://Assets/Sprites/UI/Button_Play.webp" id="2_adu3x"]
+[ext_resource type="Texture2D" uid="uid://00nidqym65ux" path="res://Assets/Sprites/UI/Button_Settings.webp" id="3_4dx0u"]
+[ext_resource type="Texture2D" uid="uid://in3ctvv0c1wr" path="res://Assets/Sprites/UI/Button_Quit.webp" id="4_3aie0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wk08k"]
+texture = ExtResource("2_adu3x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e7nwe"]
+texture = ExtResource("2_adu3x")
+modulate_color = Color(0.8266421, 0.00059643626, 0.8377157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s7x7k"]
+texture = ExtResource("2_adu3x")
+modulate_color = Color(0.9955191, 0.61293924, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_144fh"]
+texture = ExtResource("3_4dx0u")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o8uq3"]
+texture = ExtResource("3_4dx0u")
+modulate_color = Color(0.8266421, 0.00059643626, 0.8377157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ohiud"]
+texture = ExtResource("3_4dx0u")
+modulate_color = Color(0.9955191, 0.61293924, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_su5t1"]
+texture = ExtResource("4_3aie0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fyfte"]
+texture = ExtResource("4_3aie0")
+modulate_color = Color(0.8266421, 0.00059643626, 0.8377157, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l0beg"]
+texture = ExtResource("4_3aie0")
+modulate_color = Color(0.9955191, 0.61293924, 1, 1)
+
+[node name="PauseMenu" type="Control" unique_id=1561598353 node_paths=PackedStringArray("play_button", "settings_button", "quit_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4dx0u")
+play_button = NodePath("MarginContainer/VBoxContainer/PlayButton")
+settings_button = NodePath("MarginContainer/VBoxContainer/SettingsButton")
+quit_button = NodePath("MarginContainer/VBoxContainer/QuitButton")
+
+[node name="SettingsMenu" parent="." unique_id=745431335 instance=ExtResource("2_3aie0")]
+visible = false
+layout_mode = 1
+
+[node name="PauseScreen" type="Control" parent="." unique_id=1388260665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="PauseScreen" unique_id=143358432]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseScreen" unique_id=1765313982]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.23848684
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_johmh")
+theme_override_font_sizes/font_size = 63
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=803622058]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 429
+theme_override_constants/margin_top = 167
+theme_override_constants/margin_right = 415
+theme_override_constants/margin_bottom = 173
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=260254292]
+propagate_maximum_size = false
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=415279334]
+z_index = 1
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_wk08k")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_e7nwe")
+theme_override_styles/hover = SubResource("StyleBoxTexture_s7x7k")
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=84225952]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_144fh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o8uq3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ohiud")
+
+[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=444040156]
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_su5t1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fyfte")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l0beg")

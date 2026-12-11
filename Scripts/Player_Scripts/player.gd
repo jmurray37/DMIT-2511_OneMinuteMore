@@ -123,13 +123,10 @@ func update_melee_hitbox() -> void:
 	melee_hitbox.position = aim_direction * melee_range
 	melee_hitbox.rotation = aim_direction.angle()
 
-
 func melee_attack() -> void:
 	if is_dying or is_flipping or not can_melee:
 		return
-
 	can_melee = false
-
 	var bodies: Array[Node2D] = melee_hitbox.get_overlapping_bodies()
 
 	for body: Node2D in bodies:

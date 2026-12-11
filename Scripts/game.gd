@@ -82,7 +82,8 @@ func _ready() -> void:
 
 	print("COMBAT ROOM: ", combat_room)
 	print("ROOM TYPE: ", current_room_type)
-
+	
+	KEY_PAUSE
 
 func _process(delta: float) -> void:
 	if is_dead or is_victorious:
